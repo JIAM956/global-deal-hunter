@@ -1,0 +1,9 @@
+[
+  {"title": "EXAMPLE ONLY — replace with verified deals", "category": "ai",
+   "summary": "Sample row showing the schema. Not a real offer.",
+   "official_url": "https://example.com/offer", "source_url": "https://example.com/offer",
+   "verification": "unverified", "value_usd": 20, "conditions": ["trial"],
+   "regions": ["global"], "ends_at": "2099-01-01T00:00:00Z",
+   "steps": ["Verify on the official page before participating"],
+   "risks": "Sample data — do not act on this."}
+]
