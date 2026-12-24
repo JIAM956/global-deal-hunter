@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "global-deal-hunter"
+version = "0.1.0"
+description = "Verified global deals intelligence: discover, verify, categorise and rank offers across AI, crypto, cards, banking and cloud."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+deal-hunter = "deal_hunter.cli:main"
+
+[tool.setuptools]
+packages = ["deal_hunter"]
