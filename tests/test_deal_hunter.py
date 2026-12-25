@@ -18,3 +18,22 @@ def test_expired_scores_zero_and_is_filtered():
 
 def test_dedupe_by_fingerprint():
     assert len(dedupe([mk(), mk()])) == 1
+
+from deal_hunter.store import load, merge, save
+
+def test_merge_upgrades_verification_without_duplicating():
+    weak = mk(verification=Verification.UNVERIFIED)
+    strong = mk(verification=Verification.OFFICIAL)
+    merged = merge([weak], [strong])
+    assert len(merged) == 1 and merged[0].verification is Verification.OFFICIAL
+    # A weaker re-scan must not downgrade the verified row.
+    assert merge([strong], [weak])[0].verification is Verification.OFFICIAL
+
+def test_save_load_round_trip(tmp_path):
+    deals = [mk(title="示例", verification=Verification.TRUSTED, value_usd=10)]
+    out = tmp_path / "deals.json"
+    save(deals, out)
+    loaded = load(out)
+    assert len(loaded) == 1
+    assert loaded[0].title == "示例"
+    assert loaded[0].verification is Verification.TRUSTED

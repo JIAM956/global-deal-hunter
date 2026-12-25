@@ -64,10 +64,13 @@ score zero and move to the archive. Duplicates are removed by fingerprint
 
 ## Project status
 
-Early stage. The data model, scoring, dedupe and CLI are in place; scheduled
-scanning (every 2 hours), source adapters and the web dashboard are on the
-roadmap in [docs/ROADMAP.md](docs/ROADMAP.md). Sample data in
-`data/sample_deals.json` is illustrative only — not real offers.
+Early stage, in a 30-day trial operation (2026-12-24 to 2027-01-22). The
+data model, scoring, dedupe, merge/save export and CLI are in place, and a
+scheduled scan runs every 2 hours against the companion dashboard, with a
+weekly operations report. Verified deals are exported to `data/deals.json`
+in weekly batches; until the first export lands, `data/sample_deals.json`
+is illustrative only — not real offers. Source adapters and the public web
+dashboard are on the roadmap in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## License
 
